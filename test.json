@@ -1,18 +1,42 @@
 {
-    "test": 10,
-    "test2": "hello",
-    "test3": {
-        "te": 1,
-        "te2": "123123super",
-        "teeeeee": {
-            "woop": 2
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 1,
+          "quality": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1,
+                "max": 10
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "!minecraft:attribute_modifiers": {},
+                "!minecraft:max_damage": {},
+                "!minecraft:tool": {},
+                "!minecraft:weapon": {},
+                "minecraft:max_stack_size": 64,
+                "minecraft:item_model": "minecraft:sunflower",
+                "minecraft:custom_name": {
+                  "text": "Coin",
+                  "color": "gold",
+                  "italic": false
+                }
+              }
+            }
+          ]
         }
-    },
-    "test4": [
-        1,
-        2,
-        3,
-        4,
-        5
-    ]
+      ]
+    }
+  ],
+  "functions": []
 }
