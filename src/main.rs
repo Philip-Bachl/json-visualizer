@@ -1,25 +1,35 @@
-use iced::{Background, Color, Element, widget::text};
+use std::{env, process::exit};
+
+use iced::{Background, Color, Element, Length, widget::text};
 use serde_json::{Map, Value};
 
 struct State {
     active_json_path: String,
 }
 
-impl Default for State {
-    fn default() -> Self {
-        Self {
-            active_json_path: ".\\test.json".to_string(),
-        }
-    }
-}
-
 #[derive(Clone)]
 enum Message {}
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    iced::run(update, view)?;
+    iced::application(boot, update, view).run()?;
 
     Ok(())
+}
+
+fn boot() -> State {
+    let mut args = env::args();
+    args.next().expect("The application path");
+
+    let path = args.next().unwrap_or_else(|| {
+        println!("ERROR: Must specify json to render!");
+        exit(1);
+    });
+
+    println!("{}", path);
+
+    State {
+        active_json_path: path,
+    }
 }
 
 fn update(_state: &mut State, _message: Message) {}
@@ -88,6 +98,7 @@ fn view(state: &State) -> iced::widget::Scrollable<'_, Message> {
             iced::widget::container::Style::default().background(Background::Color(Color::BLACK))
         }),
     )
+    .width(Length::Fill)
 }
 
 //TODO: change silent falure to error message
